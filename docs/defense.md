@@ -29,7 +29,7 @@
 - **预期值的来源**：`scripts/gen_fixtures.mjs` 在 Node 里运行官方包。`package-lock.json` 固定了 `@excalidraw/excalidraw` 0.18.1、`perfect-freehand` 1.2.0 和依赖（roughjs 4.6.4）。esbuild 把官方的发布版 bundle 打成一个文件，放在 jsdom 里运行，再补上 jsdom 没有的东西：`Path2D`、`FontFace`、canvas 的 `getContext`、`matchMedia`、`ResizeObserver`。生成的结果以 `.mbt` 文件的形式内嵌在 `src/internal/fixtures/`，因为 wasm-gc 后端读不了文件。
 - **可复现**：种子固定，换行统一成 LF；CI 里有一个任务重新生成全部夹具，要求和仓库里的完全一致。
 - **jsdom 的输出为什么可信**：我写了 `scripts/browser_check.mjs`，在真实的 Chromium 里对 21 个覆盖所有元素类型的场景重新导出，和 jsdom 的结果逐字节相同。更直接的证据是线上演示页：官方包在访问者的浏览器里运行，和本库当场对照，我在线上页面验证过 4 张示例图都一致；CI 里的 `scripts/demo_check.mjs` 对示例图和真实编辑器画的图做同样的对照，发布页面之前必须通过。
-- **覆盖**：1216 个场景（元素 × 样式的组合、字体、组合图、边界情况、Obsidian 文件），js、wasm-gc、native 三个后端都通过；其中 3 张是用鼠标在 excalidraw.com 上画的。
+- **覆盖**：1219 个场景（元素 × 样式的组合、字体、组合图、边界情况、Obsidian 文件），js、wasm-gc、native 三个后端都通过；其中 3 张是用鼠标在 excalidraw.com 上画的。
 
 ## 4. 和 moon_rough 的关系
 

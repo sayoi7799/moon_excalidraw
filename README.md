@@ -41,15 +41,29 @@ import {
 }
 ```
 
-代码里用 `@moon_excalidraw` 访问。js、wasm-gc、native 三个后端都能用，开发和测试用的是 moon 0.1.20261104。命令行工具不随库安装，要克隆本仓库后用下面的 `moon run` 运行。
+代码里用 `@moon_excalidraw` 访问。js、wasm-gc、native 三个后端都能用，需要 moonc 1.0.0-rc1 或更新（开发和测试用的是 moon 0.1.20261126，`moon version --all` 可以查看）。命令行工具不随库安装，要克隆本仓库后用下面的 `moon run` 运行。
 
 ## 使用
 
-命令行：
+命令行。在仓库根目录，用仓库自带的示例图就能运行：
 
 ```bash
-moon run --target js src/cmd/excalidraw2svg -- diagram.excalidraw -o diagram.svg
+git clone https://github.com/sayoi7799/moon_excalidraw.git
 ```
+
+```bash
+cd moon_excalidraw
+```
+
+```bash
+moon update
+```
+
+```bash
+moon run --target js src/cmd/excalidraw2svg -- examples/site/diagrams/flowchart.excalidraw -o flowchart.svg
+```
+
+打开生成的 `flowchart.svg` 就能看到结果。换成自己的文件，改输入路径即可。`--target js` 需要装 Node；没有的话用 `--target native`。
 
 ```text
 excalidraw2svg <input.excalidraw> [options]
