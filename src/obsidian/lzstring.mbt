@@ -101,7 +101,7 @@ pub fn compress_to_base64(input : String) -> String {
         dict_size += 1
         chars[c] = id
         unit_of[id] = c
-        to_create.add(id)
+        to_create.insert(id)
         id
       }
     }

@@ -108,7 +108,7 @@ pub fn parse_scene(text : StringView) -> Scene raise ParseError {
     embedded = found.embedded
     parsed_mode = found.parsed_mode
   }
-  let json = @json.parse(scene_text) catch {
+  let json = @json.parse(replace_lone_surrogates(scene_text)) catch {
     e => raise InvalidJson(e.to_string())
   }
   guard json is Object(root) else {
