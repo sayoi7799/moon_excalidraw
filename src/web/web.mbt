@@ -22,6 +22,7 @@ fn failure(message : String) -> String {
 ///|
 /// Renders `text`. `fonts` is "none" or "url". The result is a JSON string:
 /// `{"ok":true,"svg":...,"warnings":[...]}` or `{"ok":false,"error":...}`.
+#export_name("render")
 pub fn render(text : String, fonts : String) -> String {
   let mode : @export.FontMode = if fonts == "url" { Url } else { None }
   let scene = @model.parse_scene(text) catch { err => return failure("\{err}") }
