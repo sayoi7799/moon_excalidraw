@@ -8,6 +8,24 @@ All notable changes to this project are written here. The format follows
 
 Nothing yet.
 
+## [0.2.1] - 2026-11-30
+
+For moonc 1.0.0-rc1.
+
+### Changed
+
+- Needs moonc 1.0.0-rc1 or newer. The deprecations it reports are fixed: `HashSet::add`
+  is `insert`, and the `web` package names its JavaScript export with `#export_name`.
+- JSON of any depth is read, as in JavaScript. Valid input nested very deeply used to be
+  a `ParseError`; the parser of this toolchain reads it without overflowing.
+
+### Fixed
+
+- A file with a lone surrogate escape such as `\ud83d` (half an emoji, which
+  `JSON.stringify` writes) opens again. The JSON parser of moonc 1.0.0-rc1 refuses it; it
+  is read as U+FFFD, which is what the official SVG holds once saved. Three scenes from
+  the official package cover this, 1219 in all.
+
 ## [0.2.0] - 2026-11-19
 
 Reads the files of the Obsidian Excalidraw plugin, and has a demo page that sets this
@@ -91,6 +109,7 @@ unless the caller passes a measuring function.
   rotates a polygon's points in place.
 - `moonbitlang/x` 0.5.7.
 
-[Unreleased]: https://github.com/sayoi7799/moon_excalidraw/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/sayoi7799/moon_excalidraw/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/sayoi7799/moon_excalidraw/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sayoi7799/moon_excalidraw/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sayoi7799/moon_excalidraw/releases/tag/v0.1.0
