@@ -76,6 +76,11 @@ export function edgeScenes() {
   add("old/files-unused", scene([rect()], { files: { x: { id: "x", mimeType: "image/png", dataURL: "data:image/png;base64,AA==", created: 1 } } }));
   add("old/image-no-files", scene([{ ...base, id: "i", type: "image", x: 0, y: 0, width: 50, height: 50, fileId: "gone", status: "pending", scale: [1, 1], backgroundColor: "transparent" }]));
 
+  // Half an emoji, which JSON.stringify writes as an escape on its own.
+  add("surrogate/lone-high", scene([textEl("half \ud83d emoji \u{1F600} whole")]));
+  add("surrogate/lone-low-and-end", scene([textEl("\udc00 both ends \ud83d")]));
+  add("surrogate/in-link", scene([rect({ link: "https://example.com/\ud800x" })]));
+
   // The official code throws on these; so does this library, with an error.
   add("error/arrow-without-points", scene([{ ...base, id: "a", type: "arrow", x: 0, y: 0, width: 50, height: 50 }]));
   add("error/line-null-points", scene([{ ...base, id: "a", type: "line", x: 0, y: 0, width: 50, height: 50, points: null }]));

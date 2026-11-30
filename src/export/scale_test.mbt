@@ -40,7 +40,7 @@ test "scale: a freedraw stroke of 10000 points" {
 }
 
 ///|
-test "scale: deeply nested JSON is an error, not a crash" {
+test "scale: unfinished deeply nested JSON is an error, not a crash" {
   let sb = StringBuilder()
   for _ in 0..<100000 {
     sb.write_char('[')
@@ -50,7 +50,7 @@ test "scale: deeply nested JSON is an error, not a crash" {
 }
 
 ///|
-test "scale: deeply nested fields inside an element are an error too" {
+test "scale: deeply nested fields inside an element are read without a crash" {
   let sb = StringBuilder()
   sb.write_string(
     "{\"elements\":[{\"id\":\"a\",\"type\":\"rectangle\",\"customData\":",
@@ -63,6 +63,9 @@ test "scale: deeply nested fields inside an element are an error too" {
     sb.write_char('}')
   }
   sb.write_string("}]}")
-  let r = Ok(@model.parse_scene(sb.to_string())) catch { e => Err(e) }
-  assert_true(r is Err(@model.InvalidJson(_)))
+  // As in JavaScript, valid JSON is read however deeply it nests.
+  let scene = @model.parse_scene(sb.to_string()) catch {
+    e => abort("should parse: \{e}")
+  }
+  assert_eq(scene.elements.length(), 1)
 }
